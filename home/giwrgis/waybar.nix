@@ -115,10 +115,6 @@
           tooltip-format = "{long}";
         };
 
-        tray = {
-          spacing = 10;
-        };
-
         "custom/power" = {
           format = "⏻";
           tooltip = false;

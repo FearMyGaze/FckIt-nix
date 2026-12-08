@@ -101,7 +101,7 @@
       # Input configuration
       input = {
         "type:keyboard" = {
-          xkb_layout = "us";
+            xkb_layout = "us,gr";
         };
 
         "type:touchpad" = {
@@ -124,7 +124,7 @@
         "Mod4+Shift+x" = "exec swaywardlock -f";
         "Mod4+f" = "fullscreen toggle";
         "Mod4+Shift+space" = "floating toggle";
-        "Mod4+space" = "focus mode_toggle";
+        "Mod4+space" = "input type:keyboard xkb_switch_layout next";
         "Mod4+a" = "focus parent";
         "Mod4+r" = "mode resize";
         "Mod4+minus" = "scratchpad show";

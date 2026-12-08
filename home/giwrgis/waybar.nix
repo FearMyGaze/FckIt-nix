@@ -109,6 +109,16 @@
           spacing = 10;
         };
 
+        "sway/language" = {
+          format = "{short}";
+          tooltip = true;
+          tooltip-format = "{long}";
+        };
+
+        tray = {
+          spacing = 10;
+        };
+
         "custom/power" = {
           format = "⏻";
           tooltip = false;

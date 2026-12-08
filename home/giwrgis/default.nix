@@ -174,11 +174,14 @@
 
   programs.git = {
     enable = true;
-    userName = "giwrgis";
-    userEmail = "giwrgis@localhost"; # change to your real address
-    extraConfig = {
-      init.defaultBranch = "main";
-      pull.rebase = true;
+
+    settings = {
+      user = {
+        name = "Giorgos Papoulias";
+        email = "21319033+FearMyGaze@users.noreply.github.com";
+      };
+
+      # Put your other Git settings here
     };
   };
 

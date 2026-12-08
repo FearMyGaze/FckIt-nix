@@ -121,7 +121,9 @@ in
   fileSystems."/".options = [ "noatime" ];
 
   # Keep the 256 GB disk from filling up with logs and NixOS docs.
-  services.journald.extraConfig = "SystemMaxUse=500M";
+  services.journald.settings.journal = {
+    SystemMaxUse = "500M";
+  };
   documentation.nixos.enable = false;
 
   # Garbage-collect old generations sooner than the 14-day default in

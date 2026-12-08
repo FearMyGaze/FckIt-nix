@@ -21,7 +21,6 @@
       # Sway helpers / wayland utilities
       mako
       swaybg
-      swaylock
       brightnessctl
       playerctl
       wl-clipboard
@@ -202,6 +201,50 @@
         resumeCommand = "${pkgs.sway}/bin/swaymsg 'output * dpms on'";
       }
     ];
+  };
+
+  programs.swaylock = {
+    enable = true;
+
+    settings = {
+      # Light concrete background
+      color = "e8e8e3";
+
+      # Password indicator
+      indicator-radius = 90;
+      indicator-thickness = 8;
+      indicator-idle-visible = true;
+
+      # Main indicator colors
+      inside-color = "f5f5f0";
+      ring-color = "424a46";
+      line-color = "d1d2ca";
+
+      # Typing feedback
+      key-hl-color = "66866f";
+      bs-hl-color = "b85c50";
+
+      # Authentication feedback
+      inside-clear-color = "f5f5f0";
+      ring-clear-color = "66866f";
+
+      inside-ver-color = "e2e8df";
+      ring-ver-color = "66866f";
+
+      inside-wrong-color = "f1d8d3";
+      ring-wrong-color = "b85c50";
+
+      # Text and feedback
+      text-color = "303632";
+      text-clear-color = "303632";
+      text-ver-color = "303632";
+      text-wrong-color = "b85c50";
+
+      separator-color = "d1d2ca";
+
+      # Show failed password attempts
+      show-failed-attempts = true;
+    };
   };
 
   home.pointerCursor = {

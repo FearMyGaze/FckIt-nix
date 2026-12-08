@@ -52,9 +52,6 @@
   programs.doom-emacs = {
     enable = true;
 
-    # Keep the PGTK Emacs variant from your existing overlay.
-    emacs = pkgs.emacs-unstable-pgtk;
-
     # Doom configuration directory
     doomDir = ./doom.d;
   };

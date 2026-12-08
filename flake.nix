@@ -30,30 +30,34 @@
       ...
     }:
     {
-      nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
+        nixosConfigurations.laptop = nixpkgs.lib.nixosSystem {
+          system = "x86_64-linux";
 
-        modules = [
-          ./hosts/laptop
+          specialArgs = {
+            inherit inputs;
+          };
 
-          home-manager.nixosModules.home-manager
+          modules = [
+            ./hosts/laptop
 
-          {
+            home-manager.nixosModules.home-manager
 
-            nixpkgs.config.allowUnfree = true;
+            {
+              nixpkgs.config.allowUnfree = true;
 
-            home-manager.useGlobalPkgs = true;
-            home-manager.useUserPackages = true;
-            home-manager.backupFileExtension = "hm-backup";
+              home-manager.useGlobalPkgs = true;
+              home-manager.useUserPackages = true;
+              home-manager.backupFileExtension = "hm-backup";
 
-            # Make the Doom Emacs Home Manager module available.
-            home-manager.sharedModules = [
-              nix-doom-emacs-unstraightened.homeModule
-            ];
+              # Make the Doom Emacs Home Manager module available.
+              home-manager.sharedModules = [
+                nix-doom-emacs-unstraightened.homeModule
+              ];
 
-            home-manager.users.giwrgis = import ./home/giwrgis;
-          }
-        ];
-      };
+              home-manager.users.giwrgis = import ./home/giwrgis;
+            }
+          ];
+        };
+
     };
 }

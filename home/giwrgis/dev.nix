@@ -1,13 +1,8 @@
 { config, lib, pkgs, ... }:
 
-let
-  emacsPackage = pkgs.emacs-unstable-pgtk;
-in
 {
-  # Emacs and development tools
+  # Development tools and Doom Emacs
   home.packages = with pkgs; [
-    emacsPackage
-
     # Nix tooling
     nixd
 
@@ -46,6 +41,17 @@ in
     fzf
     imagemagick
   ];
+
+  # Doom Emacs
+  programs.doom-emacs = {
+    enable = true;
+
+    # Keep the PGTK Emacs variant from your existing overlay.
+    emacs = pkgs.emacs-unstable-pgtk;
+
+    # Doom configuration directory
+    doomDir = ./doom.d;
+  };
 
   # Direnv
   programs.direnv = {

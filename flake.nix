@@ -33,9 +33,6 @@
           home-manager.nixosModules.home-manager
 
           {
-            nixpkgs.overlays = [
-              emacs-overlay.overlays.default
-            ];
 
             nixpkgs.config.allowUnfree = true;
 

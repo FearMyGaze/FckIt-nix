@@ -181,27 +181,6 @@
 
   # Screen locking / idle management. Bound to sway-session.target so it
   # starts together with the HM Sway session.
-  services.swayidle = {
-    enable = true;
-    systemdTargets = [ "sway-session.target" ];
-
-    events = {
-      "before-sleep" = "${pkgs.swaylock}/bin/swaylock -f";
-      lock = "${pkgs.swaylock}/bin/swaylock -f";
-    };
-
-    timeouts = [
-      {
-        timeout = 300;
-        command = "${pkgs.swaylock}/bin/swaylock -f";
-      }
-      {
-        timeout = 600;
-        command = "${pkgs.sway}/bin/swaymsg 'output * dpms off'";
-        resumeCommand = "${pkgs.sway}/bin/swaymsg 'output * dpms on'";
-      }
-    ];
-  };
 
   services.swayidle = {
     enable = true;

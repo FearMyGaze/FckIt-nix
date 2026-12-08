@@ -1,4 +1,10 @@
 { config, lib, pkgs, ... }:
+
+let
+  swaywardlock =
+    inputs.swaywardlock.packages.${pkgs.stdenv.hostPlatform.system}.default;
+in
+
 {
   imports = [
     ./dev.nix
@@ -180,22 +186,19 @@
     };
   };
 
-  # Screen locking / idle management. Bound to sway-session.target so it
-  # starts together with the HM Sway session.
-
   services.swayidle = {
     enable = true;
     systemdTargets = [ "sway-session.target" ];
 
     events = {
-      "before-sleep" = "swaywardlock -f";
-      lock = "swaywardlock -f";
+      "before-sleep" = "${swaywardlock}/bin/swaywardlock -f";
+      lock = "${swaywardlock}/bin/swaywardlock -f";
     };
 
     timeouts = [
       {
         timeout = 300;
-        command = "swaywardlock -f";
+        command = "${swaywardlock}/bin/swaywardlock -f";
       }
       {
         timeout = 600;

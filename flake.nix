@@ -49,6 +49,10 @@
               home-manager.useUserPackages = true;
               home-manager.backupFileExtension = "hm-backup";
 
+              home-manager.extraSpecialArgs = {
+                  inherit inputs;
+                };
+
               # Make the Doom Emacs Home Manager module available.
               home-manager.sharedModules = [
                 nix-doom-emacs-unstraightened.homeModule

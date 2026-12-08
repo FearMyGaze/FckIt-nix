@@ -121,6 +121,7 @@
         "Mod4+Shift+q" = "kill";
         "Mod4+Shift+r" = "reload";
         "Mod4+Shift+c" = "reload";
+        "Mod4+Shift+x" = "exec swaywardlock -f";
         "Mod4+f" = "fullscreen toggle";
         "Mod4+Shift+space" = "floating toggle";
         "Mod4+space" = "focus mode_toggle";

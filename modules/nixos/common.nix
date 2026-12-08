@@ -130,8 +130,6 @@
     curl
     wget
     nano
-    vim
-    htop
     btop
     tree
     unzip

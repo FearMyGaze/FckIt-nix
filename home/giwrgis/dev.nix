@@ -44,6 +44,10 @@
     imagemagick
   ];
 
+  home.sessionVariables = {
+    ZED_ALLOW_ROOT = "true";
+  };
+
   # Doom Emacs
   programs.doom-emacs = {
     enable = true;

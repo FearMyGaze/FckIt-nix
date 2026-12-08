@@ -4,6 +4,7 @@
     ./dev.nix
     ./sway.nix
     ./waybar.nix
+    ./swaywardlock.nix
   ];
 
   home = {

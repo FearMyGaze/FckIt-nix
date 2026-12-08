@@ -165,11 +165,6 @@
     enableZshIntegration = true;
   };
 
-  programs.zellij = {
-    enable = true;
-    enableZshIntegration = true;
-  };
-
   programs.fastfetch.enable = true;
 
   programs.git = {

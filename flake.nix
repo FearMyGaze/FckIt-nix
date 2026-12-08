@@ -9,11 +9,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    emacs-overlay = {
-      url = "github:nix-community/emacs-overlay";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Declarative Doom Emacs integration
     nix-doom-emacs-unstraightened = {
       url = "github:marienz/nix-doom-emacs-unstraightened";
@@ -25,7 +20,6 @@
     inputs @ {
       nixpkgs,
       home-manager,
-      emacs-overlay,
       nix-doom-emacs-unstraightened,
       ...
     }:

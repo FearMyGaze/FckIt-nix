@@ -203,48 +203,26 @@
     ];
   };
 
-  programs.swaylock = {
+  services.swayidle = {
     enable = true;
+    systemdTargets = [ "sway-session.target" ];
 
-    settings = {
-      # Light concrete background
-      color = "e8e8e3";
-
-      # Password indicator
-      indicator-radius = 90;
-      indicator-thickness = 8;
-      indicator-idle-visible = true;
-
-      # Main indicator colors
-      inside-color = "f5f5f0";
-      ring-color = "424a46";
-      line-color = "d1d2ca";
-
-      # Typing feedback
-      key-hl-color = "66866f";
-      bs-hl-color = "b85c50";
-
-      # Authentication feedback
-      inside-clear-color = "f5f5f0";
-      ring-clear-color = "66866f";
-
-      inside-ver-color = "e2e8df";
-      ring-ver-color = "66866f";
-
-      inside-wrong-color = "f1d8d3";
-      ring-wrong-color = "b85c50";
-
-      # Text and feedback
-      text-color = "303632";
-      text-clear-color = "303632";
-      text-ver-color = "303632";
-      text-wrong-color = "b85c50";
-
-      separator-color = "d1d2ca";
-
-      # Show failed password attempts
-      show-failed-attempts = true;
+    events = {
+      "before-sleep" = "swaywardlock -f";
+      lock = "swaywardlock -f";
     };
+
+    timeouts = [
+      {
+        timeout = 300;
+        command = "swaywardlock -f";
+      }
+      {
+        timeout = 600;
+        command = "${pkgs.sway}/bin/swaymsg 'output * dpms off'";
+        resumeCommand = "${pkgs.sway}/bin/swaymsg 'output * dpms on'";
+      }
+    ];
   };
 
   home.pointerCursor = {

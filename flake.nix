@@ -14,6 +14,12 @@
       url = "github:marienz/nix-doom-emacs-unstraightened";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Sway LockScreen
+    swaywardlock = {
+      url = "github:swayward-wm/swaywardlock";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =

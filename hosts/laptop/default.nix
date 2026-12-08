@@ -1,4 +1,4 @@
-{ ... }:
+{ inputs, pkgs, ... }:
 {
   imports = [
     ./hardware-configuration.nix
@@ -11,9 +11,15 @@
     ../../modules/nixos/hibernation.nix
   ];
 
-  networking.hostName = "giwrgis-laptop";
+  networking.hostName = "giwrgis-thinkpad";
 
-  # The release this installation was first created with. Do not bump this
-  # after upgrades; see `system.stateVersion` in the NixOS manual.
+  # Swaywardlock
+  environment.systemPackages = [
+    inputs.swaywardlock.packages.${pkgs.stdenv.hostPlatform.system}.default
+  ];
+
+  security.pam.services.swaywardlock = {};
+
+  # The release this installation was first created with.
   system.stateVersion = "25.11";
 }

@@ -23,9 +23,9 @@
           "cpu"
           "memory"
           "battery"
+          "sway/language"
           "tray"
           "custom/power"
-          "sway/language"
         ];
 
         "sway/workspaces" = {
@@ -111,9 +111,11 @@
         };
 
         "sway/language" = {
-          format = "{short}";
+          format = "⌨ {short}";
+          format-en = "EN";
+          format-el = "GR";
           tooltip = true;
-          tooltip-format = "{long}";
+          tooltip-format = "Keyboard: {long}";
         };
 
         "custom/power" = {
@@ -163,6 +165,7 @@
       #bluetooth,
       #tray,
       #mode,
+      #language,
       #custom-power {
         padding: 0 10px;
         margin: 4px 2px;

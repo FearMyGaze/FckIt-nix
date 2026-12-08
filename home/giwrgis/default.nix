@@ -277,5 +277,17 @@ in
       terminal = false;
       settings.StartupWMClass = "ChatGPT";
     };
+
+    desktopEntries = {
+      discord = {
+        name = "Discord";
+        genericName = "Messaging and Voice Chat";
+        exec = "google-chrome-stable --app=https://discord.com/app";
+        terminal = false;
+        categories = [ "Network" "InstantMessaging" ];
+      };
+    };
+
+
   };
 }

@@ -25,6 +25,7 @@
           "battery"
           "tray"
           "custom/power"
+          "sway/language"
         ];
 
         "sway/workspaces" = {

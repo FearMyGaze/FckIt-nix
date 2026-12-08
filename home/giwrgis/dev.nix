@@ -3,7 +3,7 @@
 {
   # Development tools and Doom Emacs
   home.packages = with pkgs; [
-    zed
+    zed-editor
 
     # Nix tooling
     nixd

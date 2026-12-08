@@ -49,9 +49,6 @@ in
       # Browsers (Firefox itself is installed by modules/nixos/desktop.nix)
       google-chrome
 
-      # Chat
-      discord
-
       # Small CLI quality-of-life tools for the user
       htop
       btop
@@ -174,17 +171,21 @@ in
   programs.fastfetch.enable = true;
 
   programs.git = {
-    enable = true;
+  enable = true;
 
-    settings = {
-      user = {
-        name = "Giorgos Papoulias";
-        email = "21319033+FearMyGaze@users.noreply.github.com";
-      };
-
-      # Put your other Git settings here
+  settings = {
+    user = {
+      name = "Giorgos Papoulias";
+      email = "21319033+FearMyGaze@users.noreply.github.com";
     };
+
+    credential = {
+      helper = "!gh auth git-credential";
+    };
+
+    # Keep your other Git settings here
   };
+};
 
   services.swayidle = {
     enable = true;

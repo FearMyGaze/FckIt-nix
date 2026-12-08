@@ -44,6 +44,23 @@
     imagemagick
   ];
 
+xdg.desktopEntries.btop = {
+  name = "btop++";
+  genericName = "System Monitor";
+  comment = "System resource monitor";
+  exec = "ghostty -e btop";
+  terminal = false;
+  type = "Application";
+  icon = "btop";
+  categories = [
+    "System"
+    "Monitor"
+  ];
+  settings = {
+    Keywords = "system;process;task;";
+  };
+};
+
   home.sessionVariables = {
     ZED_ALLOW_ROOT = "true";
   };

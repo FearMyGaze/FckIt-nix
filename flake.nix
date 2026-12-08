@@ -12,7 +12,10 @@
     # Declarative Doom Emacs integration
     nix-doom-emacs-unstraightened = {
       url = "github:marienz/nix-doom-emacs-unstraightened";
-      inputs.nixpkgs.follows = "nixpkgs";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        doomdir.url = "./home/giwrgis/doom.d";
+      };
     };
 
     # Sway LockScreen

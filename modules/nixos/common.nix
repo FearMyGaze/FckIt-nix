@@ -167,6 +167,7 @@
     gptfdisk
     ntfs3g
 
+    glib
     gvfs
     libmtp
 

@@ -1,14 +1,24 @@
-
 { pkgs, ... }:
 
 let
   logoSoftLauncher = pkgs.writeShellScriptBin "logo-soft-comfort" ''
+    if [ "$#" -eq 0 ]; then
+      exec ${pkgs.bottles}/bin/bottles-cli run \
+        --bottle "Logo-Soft-Comfort" \
+        --program "LOGOComfort"
+    fi
+
+    file="$1"
+
+    # Convert Linux path to Wine Z: drive path
+    wine_file=$(printf 'Z:%s' "$file" | sed 's,/,\\,g')
+
     exec ${pkgs.bottles}/bin/bottles-cli run \
       --bottle "Logo-Soft-Comfort" \
       --program "LOGOComfort" \
-      --args-replace \
-      "$@"
+      --args-replace "$wine_file"
   '';
+
 in
 {
   # Register Siemens LOGO! project file types
@@ -34,7 +44,10 @@ in
     comment = "Open Siemens LOGO! Soft Comfort projects";
     exec = "${logoSoftLauncher}/bin/logo-soft-comfort %f";
     terminal = false;
-    categories = [ "Development" "Engineering" ];
+    categories = [
+      "Development"
+      "Engineering"
+    ];
     mimeType = [
       "application/x-siemens-logo-lld"
       "application/x-siemens-logo-lsc"

@@ -169,7 +169,6 @@
 
     gvfs
     libmtp
-    jmtpfs
 
     # wayland clipboard tools (also useful outside Sway)
     wl-clipboard

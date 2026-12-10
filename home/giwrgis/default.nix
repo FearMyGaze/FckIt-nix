@@ -1,8 +1,13 @@
-{ config, lib, pkgs, inputs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  inputs,
+  ...
+}:
 
 let
-  swaywardlock =
-    inputs.swaywardlock.packages.${pkgs.stdenv.hostPlatform.system}.default;
+  swaywardlock = inputs.swaywardlock.packages.${pkgs.stdenv.hostPlatform.system}.default;
 in
 
 {
@@ -171,21 +176,21 @@ in
   programs.fastfetch.enable = true;
 
   programs.git = {
-  enable = true;
+    enable = true;
 
-  settings = {
-    user = {
-      name = "Giorgos Papoulias";
-      email = "21319033+FearMyGaze@users.noreply.github.com";
+    settings = {
+      user = {
+        name = "Giorgos Papoulias";
+        email = "21319033+FearMyGaze@users.noreply.github.com";
+      };
+
+      credential = {
+        helper = "!gh auth git-credential";
+      };
+
+      # Keep your other Git settings here
     };
-
-    credential = {
-      helper = "!gh auth git-credential";
-    };
-
-    # Keep your other Git settings here
   };
-};
 
   services.swayidle = {
     enable = true;
@@ -193,7 +198,7 @@ in
 
     events = {
       "before-sleep" = "${swaywardlock}/bin/swaywardlock -f";
-      lock = "${swaywardlock}/bin/swaywardlock -f";
+      lock = "swaymsg input type:keyboard xkb_switch_layout 0 && ${swaywardlock}/bin/swaywardlock -f";
     };
 
     timeouts = [
@@ -207,6 +212,13 @@ in
         resumeCommand = "${pkgs.sway}/bin/swaymsg 'output * dpms on'";
       }
     ];
+  };
+
+  services.udiskie = {
+    enable = true;
+    automount = true;
+    notify = true;
+    tray = "never";
   };
 
   home.pointerCursor = {
@@ -259,7 +271,12 @@ in
       name = "Spotify (Web)";
       genericName = "Music Streaming";
       comment = "Spotify web player in a Chrome app window";
-      categories = [ "AudioVideo" "Audio" "Player" "Network" ];
+      categories = [
+        "AudioVideo"
+        "Audio"
+        "Player"
+        "Network"
+      ];
       exec = "${pkgs.google-chrome}/bin/google-chrome --app=https://open.spotify.com --class=Spotify";
       icon = "google-chrome";
       terminal = false;
@@ -271,7 +288,10 @@ in
       name = "ChatGPT (Web)";
       genericName = "AI Chat";
       comment = "ChatGPT in a Chrome app window";
-      categories = [ "Network" "Utility" ];
+      categories = [
+        "Network"
+        "Utility"
+      ];
       exec = "${pkgs.google-chrome}/bin/google-chrome --app=https://chatgpt.com --class=ChatGPT";
       icon = "google-chrome";
       terminal = false;
@@ -284,10 +304,12 @@ in
         genericName = "Messaging and Voice Chat";
         exec = "google-chrome-stable --app=https://discord.com/app";
         terminal = false;
-        categories = [ "Network" "InstantMessaging" ];
+        categories = [
+          "Network"
+          "InstantMessaging"
+        ];
       };
     };
-
 
   };
 }

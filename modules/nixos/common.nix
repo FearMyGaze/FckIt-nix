@@ -1,4 +1,9 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 {
   # ---------------------------------------------------------------- boot ----
   boot.loader = {
@@ -11,7 +16,10 @@
     };
   };
 
-  boot.kernelParams = [ "quiet" "udev.log_level=3" ];
+  boot.kernelParams = [
+    "quiet"
+    "udev.log_level=3"
+  ];
   boot.tmp.cleanOnBoot = true;
 
   # ---------------------------------------------------------- networking ----
@@ -32,8 +40,14 @@
   # ----------------------------------------------------------------- nix ----
   nix = {
     settings = {
-      experimental-features = [ "nix-command" "flakes" ];
-      trusted-users = [ "root" "@wheel" ];
+      experimental-features = [
+        "nix-command"
+        "flakes"
+      ];
+      trusted-users = [
+        "root"
+        "@wheel"
+      ];
       auto-optimise-store = true;
     };
 
@@ -114,8 +128,14 @@
 
   fonts.fontconfig.defaultFonts = {
     monospace = [ "Maple Mono NF" ];
-    sansSerif = [ "Maple Mono NF" "Noto Sans" ];
-    serif = [ "Maple Mono NF" "Noto Serif" ];
+    sansSerif = [
+      "Maple Mono NF"
+      "Noto Sans"
+    ];
+    serif = [
+      "Maple Mono NF"
+      "Noto Serif"
+    ];
   };
 
   # ---------------------------------------------------------- environment ----
@@ -146,6 +166,10 @@
     parted
     gptfdisk
     ntfs3g
+
+    gvfs
+    libmtp
+    jmtpfs
 
     # wayland clipboard tools (also useful outside Sway)
     wl-clipboard

@@ -8,5 +8,6 @@
     winetricks
     dxvk
     vulkan-tools
+    bottles
   ];
 }

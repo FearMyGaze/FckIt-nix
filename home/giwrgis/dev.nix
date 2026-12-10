@@ -6,6 +6,7 @@
     zed-editor
 
     # Nix tooling
+    nil
     nixd
 
     # Rust

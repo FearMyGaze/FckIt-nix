@@ -16,6 +16,8 @@ in
     ./sway.nix
     ./waybar.nix
     ./swaywardlock.nix
+    ./webApps.nix
+    ./LogoSoft.nix
   ];
 
   home = {
@@ -263,51 +265,6 @@ in
         "x-scheme-handler/https" = "firefox.desktop";
         "x-scheme-handler/about" = "firefox.desktop";
         "x-scheme-handler/unknown" = "firefox.desktop";
-      };
-    };
-
-    # Spotify as a Chrome app window (no native client required).
-    desktopEntries.spotify-web = {
-      name = "Spotify (Web)";
-      genericName = "Music Streaming";
-      comment = "Spotify web player in a Chrome app window";
-      categories = [
-        "AudioVideo"
-        "Audio"
-        "Player"
-        "Network"
-      ];
-      exec = "${pkgs.google-chrome}/bin/google-chrome --app=https://open.spotify.com --class=Spotify";
-      icon = "google-chrome";
-      terminal = false;
-      settings.StartupWMClass = "Spotify";
-    };
-
-    # ChatGPT as a Chrome app window.
-    desktopEntries.chatgpt-web = {
-      name = "ChatGPT (Web)";
-      genericName = "AI Chat";
-      comment = "ChatGPT in a Chrome app window";
-      categories = [
-        "Network"
-        "Utility"
-      ];
-      exec = "${pkgs.google-chrome}/bin/google-chrome --app=https://chatgpt.com --class=ChatGPT";
-      icon = "google-chrome";
-      terminal = false;
-      settings.StartupWMClass = "ChatGPT";
-    };
-
-    desktopEntries = {
-      discord = {
-        name = "Discord";
-        genericName = "Messaging and Voice Chat";
-        exec = "google-chrome-stable --app=https://discord.com/app";
-        terminal = false;
-        categories = [
-          "Network"
-          "InstantMessaging"
-        ];
       };
     };
 

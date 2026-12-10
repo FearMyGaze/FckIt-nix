@@ -36,6 +36,7 @@
         { command = "${pkgs.swaybg}/bin/swaybg -c '#1e1e2e'"; }
         { command = "${pkgs.blueman}/bin/blueman-applet"; }
         { command = "${pkgs.sway}/bin/swaymsg 'workspace number 1'"; }
+        { command = "pcmanfm --daemon-mode"; }
       ];
 
       # Gaps configuration

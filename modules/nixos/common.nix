@@ -167,9 +167,11 @@
     gptfdisk
     ntfs3g
 
+    # Android phone auto mounting
     glib
     gvfs
     libmtp
+    pcmanfm
 
     # wayland clipboard tools (also useful outside Sway)
     wl-clipboard

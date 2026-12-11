@@ -57,6 +57,11 @@ let
   '';
 in
 {
+
+  home.packages = [
+    logoSoftLauncher
+  ];
+
   xdg.dataFile."mime/packages/logo-soft-comfort.xml".text = ''
     <?xml version="1.0" encoding="UTF-8"?>
     <mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">

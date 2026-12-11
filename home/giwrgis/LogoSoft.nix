@@ -50,6 +50,9 @@ let
 
     # Use Windows ShellExecute with the temporary ASCII filename.
     command="cmd /c start /wait \"\" \"$windows_file\""
+    echo "LINUX FILE: $file" >&2
+    echo "ALIAS FILE: $alias_file" >&2
+    echo "WINDOWS FILE: $windows_file" >&2
 
     "$bottles" shell \
       -b "Logo-Soft-Comfort" \

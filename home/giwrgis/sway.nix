@@ -3,7 +3,7 @@
   wayland.windowManager.sway = {
     enable = true;
 
-    # Sway itself comes from modules/nixos/desktop.nix
+    # Sway itself comes from modules/nixos/system.nix
     package = null;
 
     xwayland = true;

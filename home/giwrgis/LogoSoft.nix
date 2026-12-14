@@ -67,6 +67,10 @@ let
 
 in
 {
+  # Expose the launcher to desktop-entries.nix so the .desktop entry can
+  # reference the same package without duplicating the script.
+  _module.args.logoSoftLauncher = logoSoftLauncher;
+
   # Install the launcher.
   home.packages = [
     logoSoftLauncher
@@ -89,31 +93,6 @@ in
 
     </mime-info>
   '';
-
-  # Fuzzel application launcher entry.
-  xdg.desktopEntries.logo-soft-comfort = {
-    name = "Siemens LOGO! Soft Comfort V8.4";
-    genericName = "PLC Programming";
-    comment = "Siemens LOGO! Soft Comfort";
-
-    exec = "${logoSoftLauncher}/bin/logo-soft-comfort %f";
-
-    icon = "applications-engineering";
-
-    terminal = false;
-    startupNotify = false;
-    type = "Application";
-
-    categories = [
-      "Development"
-      "Engineering"
-    ];
-
-    mimeType = [
-      "application/x-siemens-logo-lld"
-      "application/x-siemens-logo-lsc"
-    ];
-  };
 
   # Set LOGO! Soft Comfort as the default project handler.
   xdg.mimeApps = {

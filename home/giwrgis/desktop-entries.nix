@@ -1,7 +1,23 @@
-{ pkgs, ... }:
-
+{ pkgs, logoSoftLauncher, ... }:
 {
   xdg.desktopEntries = {
+    btop = {
+      name = "btop++";
+      genericName = "System Monitor";
+      comment = "System resource monitor";
+      exec = "ghostty -e btop";
+      terminal = false;
+      type = "Application";
+      icon = "btop";
+      categories = [
+        "System"
+        "Monitor"
+      ];
+      settings = {
+        Keywords = "system;process;task;";
+      };
+    };
+
     # Spotify Web App
     spotify-web = {
       name = "Spotify (Web)";
@@ -34,11 +50,11 @@
       settings.StartupWMClass = "ChatGPT";
     };
 
-    #Discord web app
+    # Discord web app
     discord = {
       name = "Discord (Web)";
       genericName = "Messaging and Voice Chat";
-      comment = "Discord in a crome app window";
+      comment = "Discord in a Chrome app window";
       categories = [
         "Network"
         "InstantMessaging"
@@ -47,6 +63,26 @@
       icon = "discord";
       terminal = false;
       settings.StartupWMClass = "Discord";
+    };
+
+    # Siemens LOGO! Soft Comfort
+    logo-soft-comfort = {
+      name = "Siemens LOGO! Soft Comfort V8.4";
+      genericName = "PLC Programming";
+      comment = "Siemens LOGO! Soft Comfort";
+      exec = "${logoSoftLauncher}/bin/logo-soft-comfort %f";
+      icon = "applications-engineering";
+      terminal = false;
+      startupNotify = false;
+      type = "Application";
+      categories = [
+        "Development"
+        "Engineering"
+      ];
+      mimeType = [
+        "application/x-siemens-logo-lld"
+        "application/x-siemens-logo-lsc"
+      ];
     };
   };
 }

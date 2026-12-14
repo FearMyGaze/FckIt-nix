@@ -6,7 +6,7 @@ A flake-based NixOS configuration for an Intel laptop, with:
 - **Sway** configured declaratively through Home Manager
 - **Waybar** as the Sway bar
 - **Ghostty** terminal
-- **Emacs** from the pinned `emacs-overlay` flake input
+- **Doom Emacs** configured through `nix-doom-emacs-unstraightened`
 - **Rust**, **Go**, **Godot Mono** (+ .NET SDK)
 - **Wine** (WoW64), Vulkan (Intel ANV / Mesa), DXVK
 - **direnv** + nix-direnv, **Yazi**, **OpenCode**
@@ -129,26 +129,36 @@ sudo tailscale up
 sudo fwupdmgr refresh && sudo fwupdmgr update
 ```
 
-Then edit the placeholder Git identity in `home/giwrgis/default.nix`
-(`userEmail`) and rebuild. Hibernation, the power-profile switch, and the other
-tuning are already applied by the modules.
+Then edit the Git identity in `home/giwrgis/app-config.nix`
+(`programs.git.settings.user`) and rebuild. Hibernation, the power-profile
+switch, and the other tuning are already applied by the modules.
 
 ## Layout
 
 ```
-flake.nix                         inputs, overlays, host wiring
-hosts/laptop/default.nix          host-specific settings
-hosts/laptop/hardware-configuration.nix   TEMPLATE - replace on install
-modules/nixos/common.nix          boot, users, audio, fonts, base services
-modules/nixos/graphics.nix        Intel CPU/GPU, VA-API, Vulkan
-modules/nixos/desktop.nix         Sway system module, portals, greetd
-modules/nixos/gaming.nix          Wine, winetricks, DXVK, gamemode
-modules/nixos/performance.nix     T480s performance tuning + monitoring tools
-modules/nixos/hibernation.nix     8 GiB swapfile + hibernation
-home/giwrgis/default.nix          Home Manager entry point
-home/giwrgis/dev.nix              Emacs, Rust, Go, Godot, direnv, Yazi, OpenCode
+flake.nix                         inputs and host wiring
+hosts/laptop/default.nix          machine identity + module imports
+hosts/laptop/hardware-configuration.nix   replace with your generated file on install
+
+modules/nixos/default.nix         imports every system module
+modules/nixos/boot.nix            Limine, base kernel params, /tmp cleanup
+modules/nixos/system.nix          everything else: locale, hardware support,
+                                  audio, fonts, users, packages, Nix,
+                                  networking, desktop, kernel tuning, storage
+
+modules/nixos/hardware/           Intel GPU and power management
+
+home/giwrgis/default.nix          Home Manager entry point + session vars
+home/giwrgis/packages.nix         every user package
+home/giwrgis/desktop-entries.nix  every .desktop entry
+home/giwrgis/app-config.nix       small program settings
+home/giwrgis/doom-emacs.nix       Doom Emacs
+home/giwrgis/dev.nix              Zed env, direnv, uv, OpenCode
 home/giwrgis/sway.nix             Sway config + keybindings
+home/giwrgis/swaywardlock.nix     SwayWardLock config
+home/giwrgis/LogoSoft.nix         LOGO! launcher + MIME types
 home/giwrgis/waybar.nix           Waybar config + CSS
+home/giwrgis/doom.d/              Doom Emacs configuration
 ```
 
 ## Daily use
@@ -157,7 +167,7 @@ home/giwrgis/waybar.nix           Waybar config + CSS
 # apply changes
 sudo nixos-rebuild switch --flake .#laptop
 
-# update all inputs (nixpkgs, Home Manager, emacs-overlay), then rebuild
+# update all inputs (nixpkgs, Home Manager, Doom Emacs), then rebuild
 nix flake update
 sudo nixos-rebuild switch --flake .#laptop
 
@@ -172,36 +182,14 @@ Because Sway is installed system-wide and Home Manager only writes its config
 (`package = null`), an already running Sway session is not reloaded
 automatically after a rebuild. Press `Super+Shift+r` to reload the config.
 
-## Emacs version pinning
+## Doom Emacs
 
-The Emacs package is `pkgs.emacs-unstable-pgtk` in
-`home/giwrgis/dev.nix`. It comes from the `emacs-overlay` flake input.
+Doom Emacs is configured in `home/giwrgis/doom-emacs.nix`, with its Doom
+configuration in `home/giwrgis/doom.d/`. The module installs Emacs through
+`nix-doom-emacs-unstraightened`.
 
-- `flake.lock` pins the exact overlay revision.
-- Bump only Emacs: `nix flake update emacs-overlay`
-- Pin one exact overlay revision:
-
-  ```sh
-  nix flake lock --override-input emacs-overlay \
-    github:nix-community/emacs-overlay/<git-rev>
-  ```
-
-- Check the selected version:
-
-  ```sh
-  nix eval --raw .#nixosConfigurations.laptop.pkgs.emacs-unstable-pgtk.version
-  ```
-
-Other variants exposed by the overlay:
-
-| Attribute              | Meaning                                  |
-| ---------------------- | ---------------------------------------- |
-| `emacs-unstable-pgtk`  | Release-branch snapshot, pure GTK (default) |
-| `emacs-git-pgtk`       | Master / bleeding edge                   |
-| `emacs-igc-pgtk`       | Master with the new IGC GC               |
-| `emacs31-pgtk`         | nixpkgs' own package (no overlay needed) |
-
-Change only the `emacsPackage` line in `home/giwrgis/dev.nix`.
+By default it uses `pkgs.emacs`. To choose a different Emacs package, set
+`programs.doom-emacs.emacs` in `home/giwrgis/doom-emacs.nix`, then rebuild.
 
 ## Sway
 
@@ -243,24 +231,24 @@ xkb_options = "grp:alt_shift_toggle";
 | What                | Where                                             |
 | ------------------- | ------------------------------------------------- |
 | Hostname            | `hosts/laptop/default.nix`                        |
-| Timezone / locale   | `modules/nixos/common.nix`                        |
+| Timezone / locale   | `modules/nixos/system.nix`                        |
 | Sway keybindings    | `home/giwrgis/sway.nix`                           |
 | Waybar layout/theme | `home/giwrgis/waybar.nix`                         |
-| Emacs variant       | `home/giwrgis/dev.nix`                            |
-| Terminal (Ghostty)  | `home/giwrgis/default.nix`                        |
-| Default browser     | `home/giwrgis/default.nix` (`xdg.mimeApps`)       |
-| Primary font        | `modules/nixos/common.nix` + per-app font settings |
-| Spotify / web apps  | `home/giwrgis/default.nix` (`xdg.desktopEntries`) |
-| User groups/password| `modules/nixos/common.nix`                        |
-| Packages            | `home/giwrgis/*.nix` or `modules/nixos/*.nix`     |
+| Doom Emacs          | `home/giwrgis/doom-emacs.nix` + `doom.d/`         |
+| Terminal (Ghostty)  | `home/giwrgis/app-config.nix`                     |
+| Default browser     | `home/giwrgis/app-config.nix` (`xdg.mimeApps`)    |
+| Primary font        | `modules/nixos/system.nix` + per-app fonts        |
+| Spotify / web apps  | `home/giwrgis/desktop-entries.nix`                |
+| User groups/password| `modules/nixos/system.nix`                        |
+| Packages            | `home/giwrgis/packages.nix` or `modules/nixos/system.nix` |
 
 ## Performance tuning (T480s)
 
-`modules/nixos/performance.nix` is imported by the host and is tuned for the
-ThinkPad T480s (Intel 8th-gen CPU with UHD 620 graphics, 16 GiB RAM, 256 GB
-NVMe SSD).
+`modules/nixos/system.nix` and the related hardware modules are
+tuned for the ThinkPad T480s (Intel 8th-gen CPU with UHD 620 graphics, 16 GiB
+RAM, 256 GB NVMe SSD).
 
-It adds:
+Across the configuration this adds:
 
 - kernel parameters: `nowatchdog`, `preempt=full`, Intel GPU FBC/PSR/fastboot,
   and NVMe APST disabled
@@ -283,11 +271,11 @@ It adds:
 A few settings are deliberate trade-offs:
 
 - `mitigations=off` disables CPU vulnerability mitigations for speed. Delete it
-  from `performance.nix` if you want them back.
+  from `system.nix` if you want them back.
 - `nvme_core.default_ps_max_latency_us=0` disables NVMe power saving to avoid
   latency spikes; it uses more idle power.
 - If the internal display flickers, remove `i915.enable_psr=1` from
-  `performance.nix`; some T480s panels dislike panel self-refresh.
+  `system.nix`; some T480s panels dislike panel self-refresh.
 
 Useful commands:
 
@@ -309,8 +297,8 @@ low clocks under load.
 
 ## Hibernation
 
-`modules/nixos/hibernation.nix` adds an **8 GiB swapfile** at `/swapfile` and
-makes `systemctl hibernate` work:
+`modules/nixos/system.nix` adds an **8 GiB swapfile** at `/swapfile` and makes
+`systemctl hibernate` work:
 
 ```sh
 systemctl hibernate
@@ -324,7 +312,7 @@ No manual `resume_offset=` kernel parameter is needed.
 The hibernation image must fit in the swapfile. With 16 GiB of RAM, an 8 GiB
 swapfile only works while roughly 8 GiB or less is in use. If
 `systemctl hibernate` reports “Not enough swap space for hibernation”, change
-`size = 8192;` to `size = 16384;` in `hibernation.nix` and rebuild.
+`size = 8192;` to `size = 16384;` in `system.nix` and rebuild.
 
 ## Notes
 

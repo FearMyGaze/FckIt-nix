@@ -373,6 +373,18 @@
   programs.nix-ld.enable = true;
   programs.localsend.enable = true;
 
+  # CUPS printing. If a printer is not detected automatically, add a driver
+  # package to services.printing.drivers and rebuild.
+  services.printing.enable = true;
+
+  # mDNS/DNS-SD discovery for printers and other devices. Wired printers work
+  # without it, but this makes network printers and future devices discoverable.
+  services.avahi = {
+    enable = true;
+    nssmdns4 = true;
+    openFirewall = true;
+  };
+
   # -------------------------------------------------------------- logging ----
   # Keep the 256 GB disk from filling up with logs and NixOS docs.
   services.journald.settings.Journal = {

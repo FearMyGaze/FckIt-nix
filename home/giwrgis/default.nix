@@ -3,6 +3,7 @@
   imports = [
     ./packages.nix
     ./desktop-entries.nix
+    ./theming.nix
     ./app-config.nix
     ./doom-emacs.nix
     ./dev.nix

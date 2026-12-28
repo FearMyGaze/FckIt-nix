@@ -28,6 +28,7 @@
     # Small CLI quality-of-life tools for the user
     btop
     tree
+    ispell
     unzip
     zip
     file

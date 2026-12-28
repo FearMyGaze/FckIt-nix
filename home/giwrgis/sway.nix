@@ -1,4 +1,11 @@
 { config, lib, pkgs, ... }:
+let
+  # Absolute path, so Sway does not depend on the session PATH including the
+  # Home Manager profile.
+  themeToggle = builtins.head (
+    builtins.filter (p: p.name == "theme-toggle") config.home.packages
+  );
+in
 {
   wayland.windowManager.sway = {
     enable = true;
@@ -33,7 +40,11 @@
 
       startup = [
         { command = "${pkgs.mako}/bin/mako"; }
-        { command = "${pkgs.swaybg}/bin/swaybg -c '#1e1e2e'"; }
+        # Re-apply the saved Gruvbox light/dark choice (also on config reload).
+        {
+          command = "${themeToggle}/bin/theme-toggle apply";
+          always = true;
+        }
         { command = "${pkgs.blueman}/bin/blueman-applet"; }
         { command = "${pkgs.sway}/bin/swaymsg 'workspace number 1'"; }
         { command = "pcmanfm --daemon-mode"; }
@@ -56,46 +67,46 @@
         titlebar = false;
       };
 
-      # Catppuccin-inspired colors
+      # Gruvbox dark colours (theme-toggle updates these live)
       colors = {
         focused = {
-          border = "#89b4fa";
-          background = "#89b4fa";
-          text = "#1e1e2e";
-          indicator = "#f5e0dc";
-          childBorder = "#89b4fa";
+          border = "#fabd2f";
+          background = "#fabd2f";
+          text = "#282828";
+          indicator = "#fe8019";
+          childBorder = "#fabd2f";
         };
 
         focusedInactive = {
-          border = "#585b70";
-          background = "#313244";
-          text = "#cdd6f4";
-          indicator = "#585b70";
-          childBorder = "#585b70";
+          border = "#504945";
+          background = "#3c3836";
+          text = "#ebdbb2";
+          indicator = "#504945";
+          childBorder = "#504945";
         };
 
         unfocused = {
-          border = "#313244";
-          background = "#1e1e2e";
-          text = "#a6adc8";
-          indicator = "#313244";
-          childBorder = "#313244";
+          border = "#282828";
+          background = "#282828";
+          text = "#928374";
+          indicator = "#282828";
+          childBorder = "#282828";
         };
 
         urgent = {
-          border = "#f38ba8";
-          background = "#f38ba8";
-          text = "#1e1e2e";
-          indicator = "#f38ba8";
-          childBorder = "#f38ba8";
+          border = "#fb4934";
+          background = "#fb4934";
+          text = "#282828";
+          indicator = "#fb4934";
+          childBorder = "#fb4934";
         };
 
         placeholder = {
-          border = "#1e1e2e";
-          background = "#1e1e2e";
-          text = "#6c7086";
-          indicator = "#1e1e2e";
-          childBorder = "#1e1e2e";
+          border = "#282828";
+          background = "#282828";
+          text = "#928374";
+          indicator = "#282828";
+          childBorder = "#282828";
         };
       };
 

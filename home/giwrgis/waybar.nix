@@ -1,4 +1,11 @@
 { config, lib, pkgs, ... }:
+let
+  # Absolute path, so waybar does not depend on the session PATH including the
+  # Home Manager profile.
+  themeToggle = builtins.head (
+    builtins.filter (p: p.name == "theme-toggle") config.home.packages
+  );
+in
 {
   programs.waybar = {
     enable = true;
@@ -25,6 +32,7 @@
           "battery"
           "sway/language"
           "tray"
+          "custom/theme"
           "custom/power"
         ];
 
@@ -118,6 +126,16 @@
           tooltip-format = "Keyboard: {long}";
         };
 
+        "custom/theme" = {
+          # Shows the current mode (moon/sun) and toggles light/dark on click.
+          # `theme-toggle` lives in home/giwrgis/theming.nix.
+          exec = "${themeToggle}/bin/theme-toggle status";
+          interval = "once";
+          signal = 8;
+          tooltip = false;
+          on-click = "${themeToggle}/bin/theme-toggle";
+        };
+
         "custom/power" = {
           format = "⏻";
           tooltip = false;
@@ -127,6 +145,8 @@
     ];
 
     style = ''
+      @import url("file://${config.home.homeDirectory}/.config/waybar/theme.css");
+
       * {
         font-family: "Maple Mono NF", "Noto Sans", sans-serif;
         font-size: 13px;
@@ -134,26 +154,26 @@
       }
 
       window#waybar {
-        background: rgba(30, 30, 46, 0.95);
-        color: #cdd6f4;
+        background: alpha(@bar_bg, 0.95);
+        color: @bar_fg;
       }
 
       #workspaces button {
         padding: 0 8px;
-        color: #6c7086;
+        color: @inactive;
         background: transparent;
         border-radius: 6px;
       }
 
       #workspaces button.focused,
       #workspaces button.active {
-        color: #1e1e2e;
-        background: #89b4fa;
+        color: @accent_fg;
+        background: @accent;
       }
 
       #workspaces button.urgent {
-        color: #1e1e2e;
-        background: #f38ba8;
+        color: @accent_fg;
+        background: @urgent;
       }
 
       #clock,
@@ -166,31 +186,36 @@
       #tray,
       #mode,
       #language,
+      #custom-theme,
       #custom-power {
         padding: 0 10px;
         margin: 4px 2px;
         border-radius: 6px;
-        background: #313244;
+        background: @module_bg;
+      }
+
+      #custom-theme {
+        color: @theme;
       }
 
       #custom-power {
-        color: #f38ba8;
+        color: @urgent;
       }
 
       #battery.warning {
-        color: #f9e2af;
+        color: @warning;
       }
 
       #battery.critical {
-        color: #f38ba8;
+        color: @urgent;
       }
 
       #network.disconnected {
-        color: #f38ba8;
+        color: @urgent;
       }
 
       #pulseaudio.muted {
-        color: #6c7086;
+        color: @muted;
       }
     '';
   };

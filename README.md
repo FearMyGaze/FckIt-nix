@@ -152,6 +152,7 @@ home/giwrgis/default.nix          Home Manager entry point + session vars
 home/giwrgis/packages.nix         every user package
 home/giwrgis/desktop-entries.nix  every .desktop entry
 home/giwrgis/app-config.nix       small program settings
+home/giwrgis/theming.nix          Gruvbox palettes, GTK/Qt, theme-toggle
 home/giwrgis/doom-emacs.nix       Doom Emacs
 home/giwrgis/dev.nix              Zed env, direnv, uv, OpenCode
 home/giwrgis/sway.nix             Sway config + keybindings
@@ -226,6 +227,24 @@ xkb_layout = "us,gr";
 xkb_options = "grp:alt_shift_toggle";
 ```
 
+## Theming
+
+Everything is Gruvbox: **Gruvbox Dark** and **Gruvbox Light** GTK themes,
+matching `Gruvbox-Plus-Dark`/`Gruvbox-Plus-Light` icons, and Gruvbox palettes
+for Waybar, fuzzel, Sway borders/background and Ghostty. The palettes live in
+`home/giwrgis/theming.nix`.
+
+Both variants are installed. The moon/sun button on the right side of Waybar
+runs `theme-toggle`, which switches GTK/Qt apps, icons, Waybar, fuzzel and Sway
+immediately — no rebuild needed. The choice is stored in
+`$XDG_STATE_HOME/theme-mode` and survives reboots.
+
+`theme-toggle light` and `theme-toggle dark` also work from a terminal.
+
+Ghostty uses `light:Gruvbox Light,dark:Gruvbox Dark` and follows the desktop
+colour scheme. Changing the theme names or editing the palettes in
+`theming.nix` still requires a rebuild; switching between the two does not.
+
 ## Common customizations
 
 | What                | Where                                             |
@@ -234,6 +253,8 @@ xkb_options = "grp:alt_shift_toggle";
 | Timezone / locale   | `modules/nixos/system.nix`                        |
 | Sway keybindings    | `home/giwrgis/sway.nix`                           |
 | Waybar layout/theme | `home/giwrgis/waybar.nix`                         |
+| App theme (light/dark) | `home/giwrgis/theming.nix`                     |
+| Printing (CUPS/Avahi)  | `modules/nixos/system.nix`                     |
 | Doom Emacs          | `home/giwrgis/doom-emacs.nix` + `doom.d/`         |
 | Terminal (Ghostty)  | `home/giwrgis/app-config.nix`                     |
 | Default browser     | `home/giwrgis/app-config.nix` (`xdg.mimeApps`)    |

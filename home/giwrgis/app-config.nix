@@ -10,39 +10,12 @@ in
     settings = {
       font-family = "Maple Mono NF";
       font-size = 11;
-      theme = "catppuccin-mocha";
+      # Ghostty switches automatically with the desktop colour scheme.
+      theme = "light:Gruvbox Light,dark:Gruvbox Dark";
       background-opacity = 0.95;
       window-padding-x = 8;
       window-padding-y = 8;
       mouse-hide-while-typing = true;
-    };
-
-    # Custom theme written to $XDG_CONFIG_HOME/ghostty/themes/catppuccin-mocha.
-    themes."catppuccin-mocha" = {
-      background = "1e1e2e";
-      foreground = "cdd6f4";
-      cursor-color = "f5e0dc";
-      cursor-text = "1e1e2e";
-      selection-background = "585b70";
-      selection-foreground = "cdd6f4";
-      palette = [
-        "0=#45475a"
-        "1=#f38ba8"
-        "2=#a6e3a1"
-        "3=#f9e2af"
-        "4=#89b4fa"
-        "5=#f5c2e7"
-        "6=#94e2d5"
-        "7=#bac2de"
-        "8=#585b70"
-        "9=#f38ba8"
-        "10=#a6e3a1"
-        "11=#f9e2af"
-        "12=#89b4fa"
-        "13=#f5c2e7"
-        "14=#94e2d5"
-        "15=#a6adc8"
-      ];
     };
   };
 
@@ -55,12 +28,8 @@ in
         width = 30;
         lines = 12;
         terminal = "ghostty";
-      };
-      colors = {
-        background = "1e1e2eff";
-        text = "cdd6f4ff";
-        selection = "89b4faff";
-        selection-text = "1e1e2eff";
+        # Colours are written by `theme-toggle` (see theming.nix).
+        include = "~/.config/fuzzel/theme.ini";
       };
     };
   };
@@ -168,39 +137,6 @@ in
     automount = true;
     notify = true;
     tray = "never";
-  };
-
-  # ---------------------------------------------------------------- theme ----
-  home.pointerCursor = {
-    enable = true;
-    name = "Adwaita";
-    package = pkgs.adwaita-icon-theme;
-    size = 24;
-    gtk.enable = true;
-    sway.enable = true;
-  };
-
-  gtk = {
-    enable = true;
-
-    theme = {
-      name = "Adwaita-dark";
-      package = pkgs.gnome-themes-extra;
-    };
-
-    iconTheme = {
-      name = "Adwaita";
-      package = pkgs.adwaita-icon-theme;
-    };
-
-    # Keep GTK4 applications on the same theme. This preserves the legacy
-    # behaviour and silences the stateVersion 25.11 default-change warning.
-    gtk4.theme = config.gtk.theme;
-  };
-
-  qt = {
-    enable = true;
-    platformTheme.name = "gtk3";
   };
 
   # --------------------------------------------------- default applications ----

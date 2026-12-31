@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs ... }:
 {
   home.packages = with pkgs; [
     # Sway helpers / wayland utilities
@@ -83,5 +83,10 @@
     wineWow64Packages.stable
     winetricks
     dxvk
+
+    (inputs.claude-desktop.packages.${pkgs.system}.default.override {
+         withCowork = false;
+       }
+    )
   ];
 }

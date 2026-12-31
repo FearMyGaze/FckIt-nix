@@ -12,9 +12,12 @@ let
     export LC_ALL=el_GR.UTF-8
 
     # Normal startup: no project file supplied.
-    # Also handle an empty argument passed by a desktop launcher.
-    if [ "$#" -eq 0 ] || [ -z "''${1:-}" ]; then
+    # Also handle an empty/dummy argument passed by a desktop launcher.
+    # `--args-replace` drops any stored program arguments from the Bottles
+    # bottle, so LOGO! is not started with a stray file argument (e.g. ".").
+    if [ "$#" -eq 0 ] || [ -z "''${1:-}" ] || [ "$1" = "." ]; then
       exec "$bottles" run \
+        --args-replace \
         -b "Logo-Soft-Comfort" \
         -p "LOGOComfort"
     fi
@@ -94,18 +97,42 @@ in
     </mime-info>
   '';
 
-  # Set LOGO! Soft Comfort as the default project handler.
+  # Set LOGO! Soft Comfort as the default project handler. The hidden project
+  # entry receives `%f`; the visible Fuzzel entry starts the app with no file.
   xdg.mimeApps = {
     enable = true;
 
     defaultApplications = {
       "application/x-siemens-logo-lld" = [
-        "logo-soft-comfort.desktop"
+        "logo-soft-comfort-project.desktop"
       ];
 
       "application/x-siemens-logo-lsc" = [
-        "logo-soft-comfort.desktop"
+        "logo-soft-comfort-project.desktop"
       ];
     };
   };
+
+  # Bottles can create its own menu shortcut (for example
+  # `bottles-Logo-Soft-Comfort-LOGOComfort.desktop`). Remove those duplicates
+  # so Fuzzel only shows the launcher defined in desktop-entries.nix.
+  home.activation.removeLogoSoftBottlesShortcut =
+    lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+      apps_dir="''${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+      if [ -d "$apps_dir" ]; then
+        for entry in "$apps_dir"/*.desktop; do
+          [ -e "$entry" ] || continue
+          case "$(${pkgs.coreutils}/bin/basename -- "$entry")" in
+            logo-soft-comfort.desktop|logo-soft-comfort-project.desktop)
+              continue
+              ;;
+          esac
+          if ${pkgs.gnugrep}/bin/grep -qF 'bottles' "$entry" &&
+             ${pkgs.gnugrep}/bin/grep -qF 'Logo-Soft-Comfort' "$entry" &&
+             ${pkgs.gnugrep}/bin/grep -qF 'LOGOComfort' "$entry"; then
+            ${pkgs.coreutils}/bin/rm -f -- "$entry"
+          fi
+        done
+      fi
+    '';
 }

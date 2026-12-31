@@ -66,14 +66,34 @@
     };
 
     # Siemens LOGO! Soft Comfort
+    #
+    # The visible launcher intentionally has no `%f`/`%u`: Fuzzel launches it
+    # with no file argument, so the launcher should just start the app.
     logo-soft-comfort = {
       name = "Siemens LOGO! Soft Comfort V8.4";
       genericName = "PLC Programming";
       comment = "Siemens LOGO! Soft Comfort";
+      exec = "${logoSoftLauncher}/bin/logo-soft-comfort";
+      icon = "applications-engineering";
+      terminal = false;
+      startupNotify = false;
+      type = "Application";
+      categories = [
+        "Development"
+        "Engineering"
+      ];
+    };
+
+    # Hidden MIME handler used only when opening a `.lld`/`.lsc` project.
+    logo-soft-comfort-project = {
+      name = "Siemens LOGO! Soft Comfort V8.4 (Project)";
+      genericName = "PLC Programming";
+      comment = "Open a Siemens LOGO! Soft Comfort project";
       exec = "${logoSoftLauncher}/bin/logo-soft-comfort %f";
       icon = "applications-engineering";
       terminal = false;
       startupNotify = false;
+      noDisplay = true;
       type = "Application";
       categories = [
         "Development"

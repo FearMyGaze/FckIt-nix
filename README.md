@@ -355,6 +355,12 @@ swapfile only works while roughly 8 GiB or less is in use. If
   “Spotify (Web)”. No native Spotify client is installed.
 - ChatGPT is likewise a Chrome app window (`https://chatgpt.com`) and appears
   in fuzzel as “ChatGPT (Web)”.
+- LOGO! Soft Comfort runs through Bottles (`Logo-Soft-Comfort` bottle) via
+  `logo-soft-comfort`. Fuzzel shows a single visible launcher that starts the
+  app with no file argument; `.lld`/`.lsc` files are opened through a hidden
+  MIME-handler entry (`logo-soft-comfort-project.desktop`). Bottles-generated
+  duplicate desktop shortcuts for the same bottle/program are removed during
+  activation so Fuzzel does not show a second entry.
 - The login shell is Zsh. Every interactive shell prints a red, bold
   `Be carefull` followed by `This machine has no brain use your own`.
 - LocalSend is enabled with `programs.localsend`, which opens TCP/UDP 53317 in

@@ -23,6 +23,8 @@
       url = "github:swayward-wm/swaywardlock";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    claude-desktop.url = "github:danielbodart/claude-desktop";
   };
 
   outputs =
@@ -30,6 +32,7 @@
       nixpkgs,
       home-manager,
       nix-doom-emacs-unstraightened,
+      claude-desktop,
       ...
     }:
     {

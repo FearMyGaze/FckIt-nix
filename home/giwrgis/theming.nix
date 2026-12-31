@@ -175,12 +175,22 @@ let
 
     mkdir -p "$state_dir" "$config_dir/waybar" "$config_dir/fuzzel"
     printf '%s\n' "$next" > "$state_file"
-    cp "$waybar_theme" "$config_dir/waybar/theme.css"
-    cp "$fuzzel_theme" "$config_dir/fuzzel/theme.ini"
 
-    ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme"
-    ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface color-scheme "$color_scheme"
-    ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface icon-theme "$icon_theme"
+    # The Nix store copies are read-only. Remove the old files and install the
+    # new ones writable so later toggles can replace them again.
+    ${pkgs.coreutils}/bin/rm -f -- \
+      "$config_dir/waybar/theme.css" \
+      "$config_dir/fuzzel/theme.ini"
+    ${pkgs.coreutils}/bin/install -m 0644 "$waybar_theme" "$config_dir/waybar/theme.css"
+    ${pkgs.coreutils}/bin/install -m 0644 "$fuzzel_theme" "$config_dir/fuzzel/theme.ini"
+
+    # Keep going if the session bus/dconf is not available for some reason.
+    ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface gtk-theme "$gtk_theme" ||
+      echo "theme-toggle: failed to set GTK theme" >&2
+    ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface color-scheme "$color_scheme" ||
+      echo "theme-toggle: failed to set colour scheme" >&2
+    ${pkgs.glib}/bin/gsettings set org.gnome.desktop.interface icon-theme "$icon_theme" ||
+      echo "theme-toggle: failed to set icon theme" >&2
 
     # Refresh the waybar indicator and re-read its stylesheet.
     ${pkgs.procps}/bin/pkill -SIGRTMIN+8 -x waybar 2>/dev/null || true
@@ -206,9 +216,26 @@ in
   # Create the runtime theme files before the first session so waybar and
   # fuzzel have something to read even before `theme-toggle apply` runs.
   home.activation.themeFiles = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    mkdir -p "$HOME/.config/waybar" "$HOME/.config/fuzzel"
-    [ -e "$HOME/.config/waybar/theme.css" ] || cp ${waybarTheme themes.dark} "$HOME/.config/waybar/theme.css"
-    [ -e "$HOME/.config/fuzzel/theme.ini" ] || cp ${fuzzelTheme themes.dark} "$HOME/.config/fuzzel/theme.ini"
+    config_dir="''${XDG_CONFIG_HOME:-$HOME/.config}"
+    mkdir -p "$config_dir/waybar" "$config_dir/fuzzel"
+
+    if [ ! -e "$config_dir/waybar/theme.css" ]; then
+      ${pkgs.coreutils}/bin/install -m 0644 ${waybarTheme themes.dark} "$config_dir/waybar/theme.css"
+    else
+      ${pkgs.coreutils}/bin/chmod u+w "$config_dir/waybar/theme.css"
+    fi
+
+    if [ ! -e "$config_dir/fuzzel/theme.ini" ]; then
+      ${pkgs.coreutils}/bin/install -m 0644 ${fuzzelTheme themes.dark} "$config_dir/fuzzel/theme.ini"
+    else
+      ${pkgs.coreutils}/bin/chmod u+w "$config_dir/fuzzel/theme.ini"
+    fi
+  '';
+
+  # Home Manager rewrites the dconf defaults on every activation; re-apply the
+  # saved runtime choice so a rebuild does not reset a light/dark session.
+  home.activation.themeApply = lib.hm.dag.entryAfter [ "writeBoundary" "dconfSettings" ] ''
+    ${themeToggle}/bin/theme-toggle apply
   '';
 
   home.pointerCursor = {

@@ -13,7 +13,7 @@ A flake-based NixOS configuration for an Intel laptop, with:
 - **Firefox** (default browser) and **Google Chrome**
 - **Maple Mono NF** as the primary font
 - **CLI tools**: `git`, `gh`, `eza`, `bat`, `zoxide`, `fzf`, `tldr`, `yt-dlp`, `lazygit`, `zellij`, `fastfetch`, `nix-output-monitor`, `grimshot`, **Python**
-- **Apps / services**: **LibreOffice**, **Discord**, **Spotify (web)**, **ChatGPT (web)**, **LocalSend**, `swayimg`, **Tailscale**, `nixd` (Nix LSP)
+- **Apps / services**: **LibreOffice**, **Discord**, **Spotify (web)**, **ChatGPT** (desktop app), **ChatGPT (web)**, **LocalSend**, `swayimg`, **Tailscale**, `nixd` (Nix LSP)
 - **Audio**: `pavucontrol` (GUI), `wiremix` and `alsamixer` (terminal)
 - User **giwrgis**, home at `/home/giwrgis`, with `wheel` (sudo) access
 
@@ -353,8 +353,10 @@ swapfile only works while roughly 8 GiB or less is in use. If
 - Spotify is a Chrome app window (`google-chrome --app=https://open.spotify.com`)
   exposed through `xdg.desktopEntries`, so it appears in fuzzel as
   “Spotify (Web)”. No native Spotify client is installed.
-- ChatGPT is likewise a Chrome app window (`https://chatgpt.com`) and appears
-  in fuzzel as “ChatGPT (Web)”.
+- The official **ChatGPT** desktop app is installed through the nixpkgs
+  `chatgpt` package (it needs `nixpkgs.config.allowUnfree`, already enabled in
+  `flake.nix`). The Chrome app window at `https://chatgpt.com` remains
+  available separately in fuzzel as “ChatGPT (Web)”.
 - LOGO! Soft Comfort runs through Bottles (`Logo-Soft-Comfort` bottle) via
   `logo-soft-comfort`. Fuzzel shows a single visible launcher that starts the
   app with no file argument; `.lld`/`.lsc` files are opened through a hidden

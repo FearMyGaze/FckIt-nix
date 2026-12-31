@@ -25,6 +25,9 @@
     # Browsers (Firefox itself is installed by modules/nixos/system.nix)
     google-chrome
 
+    # Official ChatGPT desktop application
+    chatgpt
+
     # Small CLI quality-of-life tools for the user
     btop
     tree
